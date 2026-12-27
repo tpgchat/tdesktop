@@ -1,3 +1,4 @@
+
 name: Windows 32-bit Portable
 
 on:
@@ -138,6 +139,8 @@ jobs:
           restore-keys: ${{ runner.OS }}-${{ matrix.arch }}-rel-libs-
 
       - name: Libraries.
+        env:
+          SKIP_DUMPSYMS: "1"
         run: |
           set CARGO_INCREMENTAL=0
           %TBUILD%\%REPO_NAME%\Telegram\build\prepare\win.bat silent
@@ -174,7 +177,7 @@ jobs:
           -D CMAKE_MSVC_DEBUG_INFORMATION_FORMAT= ^
           -D DESKTOP_APP_ENABLE_LTO=ON ^
           -D DESKTOP_APP_DISABLE_AUTOUPDATE=ON ^
-          -D DESKTOP_APP_DISABLE_CRASH_REPORTS=OFF
+          -D DESKTOP_APP_DISABLE_CRASH_REPORTS=ON
 
           cmake --build ..\out --config Release --parallel
 
