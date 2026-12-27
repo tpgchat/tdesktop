@@ -1,4 +1,3 @@
-
 name: Windows 32-bit Portable
 
 on:
@@ -44,7 +43,7 @@ jobs:
     strategy:
       matrix:
         arch: [x64_x86]
-        generator: [""]
+        generator: ["Ninja Multi-Config"]
 
     env:
       PREPARE_PATH: "Telegram/build/prepare/prepare.py"
@@ -169,17 +168,17 @@ jobs:
           cd %TBUILD%\%REPO_NAME%\Telegram
 
           call configure.bat ^
-          x86 ^
+          -G "Ninja Multi-Config" ^
           -D TDESKTOP_API_ID=${{ secrets.TDESKTOP_API_ID }} ^
           -D TDESKTOP_API_HASH=${{ secrets.TDESKTOP_API_HASH }} ^
           -D CMAKE_CONFIGURATION_TYPES=Release ^
           -D CMAKE_COMPILE_WARNING_AS_ERROR=OFF ^
           -D CMAKE_MSVC_DEBUG_INFORMATION_FORMAT= ^
-          -D DESKTOP_APP_ENABLE_LTO=ON ^
+          -D DESKTOP_APP_ENABLE_LTO=OFF ^
           -D DESKTOP_APP_DISABLE_AUTOUPDATE=ON ^
           -D DESKTOP_APP_DISABLE_CRASH_REPORTS=ON
 
-          cmake --build ..\out --config Release --parallel
+          cmake --build ..\out --config Release --parallel 2
 
       - name: Move artifact.
         if: ${{ !inputs.only_cache }}
